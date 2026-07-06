@@ -1,0 +1,15 @@
+# Generated evaluation artefacts (reproducible via `python run.py`)
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/

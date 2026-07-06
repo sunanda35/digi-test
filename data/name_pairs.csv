@@ -1,0 +1,148 @@
+id,name_a,name_b,label,category,notes
+m001,S. Kumar,Suresh Kumar,match,initials_expansion,single initial expands to given name
+m002,A. R. Rahman,Allah Rakha Rahman,match,initials_expansion,two initials expand; char-level scorers fail this
+m003,M. S. Dhoni,Mahendra Singh Dhoni,match,initials_expansion,widely known initials-vs-full form
+m004,R. Sharma,Rajesh Sharma,match,initials_expansion,leading initial only
+m005,P. V. Sindhu,Pusarla Venkata Sindhu,match,initials_expansion,south-indian initials expansion
+m006,B. R. Ambedkar,Bhimrao Ramji Ambedkar,match,initials_expansion,two initials plus surname
+m007,N. Modi,Narendra Modi,match,initials_expansion,single initial
+m008,A. Bachchan,Amitabh Bachchan,match,initials_expansion,single initial expansion
+m009,T. N. Seshan,Tirunellai Narayana Seshan,match,initials_expansion,long tamil expansion
+m010,K. Kamaraj,Kumaraswami Kamaraj,match,initials_expansion,initial expands to unusual given name
+m011,Kumar Suresh,Suresh Kumar,match,order_swap,surname-first vs given-first
+m012,Sharma Rajesh,Rajesh Sharma,match,order_swap,two-token order reversal
+m013,Reddy Venkata,Venkata Reddy,match,order_swap,telugu surname-first convention
+m014,Iyer Anand,Anand Iyer,match,order_swap,tamil surname-first convention
+m015,Nair Priya,Priya Nair,match,order_swap,order reversal
+m016,Gupta Anil Kumar,Anil Kumar Gupta,match,order_swap,three tokens rotated
+m017,Rao Narasimha,Narasimha Rao,match,order_swap,order reversal
+m018,Devi Sunita,Sunita Devi,match,order_swap,order reversal with common suffix-name
+m019,Mohammed Ali,Muhammad Ali,match,transliteration,classic arabic transliteration variants
+m020,Mohammad Rafi,Mohammed Rafi,match,transliteration,vowel spelling variant
+m021,Laxmi Narayan,Lakshmi Narayan,match,transliteration,ksh vs x transliteration
+m022,Deepak Chopra,Dipak Chopra,match,transliteration,ee vs i vowel variant
+m023,Sanjay Dutt,Sanjai Dutt,match,transliteration,ay vs ai ending
+m024,Gita Devi,Geeta Devi,match,transliteration,ee vs i spelling
+m025,Neeraj Chopra,Niraj Chopra,match,transliteration,ee vs i spelling
+m026,Syed Ahmed,Sayed Ahmed,match,transliteration,honorific-name spelling variant
+m027,Pooja Sharma,Puja Sharma,match,transliteration,oo vs u spelling
+m028,Suresh Babu,Suresh Baboo,match,transliteration,u vs oo ending
+m029,Abdul Rahman,Abdul Rehman,match,transliteration,a vs e vowel variant
+m030,Ravindra Nath,Rabindra Nath,match,transliteration,bengali v vs b sound
+m031,Krishna Murthy,Krishnamurthy,match,transliteration,spacing plus one token vs two
+m032,Fatima Sheikh,Fathima Shaikh,match,transliteration,both tokens transliterate
+m033,Yusuf Khan,Yousuf Khan,match,transliteration,ou vs u vowel variant
+m034,Zeenat Aman,Zeenath Aman,match,transliteration,trailing h transliteration
+m035,Anand Krishnan,Anand Krishna,match,transliteration,trailing n dropped
+m036,Rahul Kumar Sharma,Rahul Sharma,match,missing_middle,middle name dropped
+m037,Anil Kumar Gupta,Anil Gupta,match,missing_middle,middle name dropped
+m038,Sita Ram Verma,Sita Verma,match,missing_middle,middle name dropped
+m039,Venkata Subramanian Iyer,Venkata Iyer,match,missing_middle,long middle name dropped
+m040,Mohammed Imran Khan,Mohammed Khan,match,missing_middle,middle name dropped
+m041,Ravi Shankar Prasad,Ravi Prasad,match,missing_middle,middle name dropped
+m042,Sachin Tendulkar,Sachin Ramesh Tendulkar,match,missing_middle,middle name added on one side
+m043,Indira Gandhi,Indira Priyadarshini Gandhi,match,missing_middle,middle name added on one side
+m044,Priyanka Chopra Jonas,Priyanka Chopra,match,missing_middle,trailing surname added
+m045,Smt. Sunita Devi,Sunita Devi,match,honorific_suffix,honorific Smt stripped
+m046,Shri Ram Prasad,Ram Prasad,match,honorific_suffix,honorific Shri stripped
+m047,Dr. A. P. J. Abdul Kalam,A P J Abdul Kalam,match,honorific_suffix,doctor title plus initials
+m048,Kumari Priya Menon,Priya Menon,match,honorific_suffix,honorific Kumari stripped
+m049,Mr. Rajesh Khanna,Rajesh Khanna,match,honorific_suffix,honorific Mr stripped
+m050,Late Shri Ganesh Rao,Ganesh Rao,match,honorific_suffix,two honorifics stripped
+m051,Prof. Amartya Sen,Amartya Sen,match,honorific_suffix,honorific Prof stripped
+m052,RAJESH KUMAR,rajesh kumar,match,spacing_case_punct,pure case difference
+m053,D'Souza Maria,Maria DSouza,match,spacing_case_punct,apostrophe plus order swap
+m054,Jean-Paul Fernandes,Jean Paul Fernandes,match,spacing_case_punct,hyphen vs space
+m055,Ram  Prasad,Ram Prasad,match,spacing_case_punct,double space collapse
+m056,P.Chidambaram,P Chidambaram,match,spacing_case_punct,dot glued to name
+m057,O. P. Nayyar,O.P. Nayyar,match,spacing_case_punct,inconsistent dot spacing
+m058,Chandra Shekhar,Chandrashekhar,match,spacing_case_punct,split vs joined token
+m059,Ram Kumar,Ramkumar,match,spacing_case_punct,split vs joined token
+m060,Balasubramanian,Bala Subramanian,match,spacing_case_punct,long name split
+m061,Venkataraman,Venkat Raman,match,spacing_case_punct,long name split
+m062,Sri Devi,Sridevi,match,spacing_case_punct,honorific-looking prefix actually joined name
+m063,Jayalalithaa,Jaya Lalitha,match,spacing_case_punct,joined vs split plus trailing a
+m064,Priya Suresh,Priya S,match,father_husband_name,father name vs father initial
+m065,Ananya S Iyer,Ananya Subramanian Iyer,match,father_husband_name,father initial vs father name
+m066,Kavya Ravi,Kavya R,match,father_husband_name,father name vs initial
+m067,Smt. Laxmi R.,Lakshmi Reddy,match,combo,honorific plus translit plus initial expansion
+m068,A.R. Rehman,Allah Rakha Rahman,match,combo,initials plus transliteration together
+m069,Sri K. Chandrasekhar Rao,Kalvakuntla Chandrasekhar Rao,match,combo,honorific plus initial expansion
+m070,Sundar Pichai,Pichai Sundararajan,match,combo,order swap plus expansion
+m071,Md. Shah Rukh Khan,Mohammed Shahrukh Khan,match,combo,Md abbreviation plus spacing (hard; hybrid may miss)
+m072,Vishwanathan Anand,Bishwanathan Anand,match,combo,bengali v/b at word start (hard; phonetic first-letter fails)
+n001,Rajesh Kumar,Ramesh Kumar,non_match,hard_negative_one_char,one-char given-name diff; edit-distance and JW false-match
+n002,Anil Sharma,Sunil Sharma,non_match,hard_negative_one_char,one-char given-name diff same surname
+n003,Anita Verma,Ankita Verma,non_match,hard_negative_one_char,inserted char different person
+n004,Ram Prasad,Ram Prakash,non_match,hard_negative_one_char,different second name shared first
+n005,Kavita Rao,Kavya Rao,non_match,hard_negative_one_char,near-duplicate given names
+n006,Sunil Gupta,Sunita Gupta,non_match,hard_negative_one_char,gender-differing one-char names
+n007,Nita Ambani,Rita Ambani,non_match,hard_negative_one_char,one-char first name same surname
+n008,Amit Shah,Ajit Shah,non_match,hard_negative_one_char,one-char given-name diff
+n009,Sania Mirza,Sana Mirza,non_match,hard_negative_one_char,dropped char different person
+n010,Preity Zinta,Priya Zinta,non_match,hard_negative_one_char,different given names shared surname
+n011,Rahul Sharma,Rohit Sharma,non_match,hard_negative_shared_surname,siblings share surname
+n012,Priya Verma,Pooja Verma,non_match,hard_negative_shared_surname,siblings share surname
+n013,Amit Patel,Anil Patel,non_match,hard_negative_shared_surname,relatives share surname
+n014,Karan Johar,Kiran Johar,non_match,hard_negative_shared_surname,near given names shared surname
+n015,Vijay Kumar,Ajay Kumar,non_match,hard_negative_shared_surname,common surname different person
+n016,Meena Iyer,Veena Iyer,non_match,hard_negative_shared_surname,rhyming given names shared surname
+n017,Anil Ambani,Mukesh Ambani,non_match,hard_negative_shared_surname,brothers different given names
+n018,Uddhav Thackeray,Raj Thackeray,non_match,hard_negative_shared_surname,cousins share surname
+n019,Aarav Sharma,Aaradhya Sharma,non_match,hard_negative_shared_surname,siblings shared prefix and surname
+n020,Devendra Fadnavis,Devendra Yadav,non_match,hard_negative_shared_given,same given name different surname
+n021,Suresh Kumar,Suresh Menon,non_match,hard_negative_shared_given,shared given name different surname
+n022,Priya Sharma,Priya Nair,non_match,hard_negative_shared_given,shared given name different surname
+n023,Rahul Gupta,Rahul Khanna,non_match,hard_negative_shared_given,shared given name different surname
+n024,Mohammed Ali,Mohammed Hussain,non_match,hard_negative_shared_given,shared given name different surname
+n025,S. Kumar,Sanjay Menon,non_match,hard_negative_initials,initial matches given but surname differs
+n026,A. Sharma,Amit Verma,non_match,hard_negative_initials,initial matches given but surname differs
+n027,R. K. Nair,Rahul Krishnan Menon,non_match,hard_negative_initials,initials match but surname differs
+n028,P. Reddy,Prakash Rao,non_match,hard_negative_initials,initial matches given but surname differs
+n029,M. Khan,Mahesh Kumar,non_match,hard_negative_initials,initial matches but surname differs
+n030,Kumar Vijay,Ajay Kumar,non_match,hard_negative_transposition,share Kumar token only
+n031,Sharma Anil,Anil Verma,non_match,hard_negative_transposition,share Anil token only
+n032,Ravi Kumar,Kumar Swamy,non_match,hard_negative_transposition,share Kumar token only
+n033,Simran Kaur,Simran Kar,non_match,hard_negative_phonetic_collision,Kaur and Kar share soundex; fools phonetic
+n034,Deepak Roy,Deepak Rai,non_match,hard_negative_phonetic_collision,Roy and Rai share soundex; fools phonetic
+n035,Anjali Sen,Anjali Sain,non_match,hard_negative_phonetic_collision,Sen and Sain share soundex; fools phonetic
+n036,Krishna Kumar,Kishan Kumar,non_match,hard_negative_phonetic_collision,Krishna vs Kishan different names
+n037,Rajesh Kumar,Priya Nair,non_match,easy_negative,completely different people
+n038,Mohammed Iqbal,Sunita Reddy,non_match,easy_negative,completely different people
+n039,Amitabh Bachchan,Shah Rukh Khan,non_match,easy_negative,completely different people
+n040,Lata Mangeshkar,Asha Bhosle,non_match,easy_negative,different people (real sisters different names)
+n041,Virat Kohli,Rohit Sharma,non_match,easy_negative,completely different people
+n042,Saif Ali Khan,Salman Khan,non_match,easy_negative,share only common surname Khan
+n043,Narendra Modi,Narendra Nath,non_match,hard_negative_shared_given,shared given name different surname
+n044,Vikram Reddy,Vikas Reddy,non_match,hard_negative_one_char,near given names shared surname
+n045,Deepa Nair,Deepak Nair,non_match,hard_negative_one_char,gender-differing one-char names
+n046,Aishwarya Rai,Aishwarya Roy,non_match,hard_negative_phonetic_collision,Rai vs Roy soundex collision same given name
+n047,Ganesh Iyer,Ganesan Iyer,non_match,hard_negative_one_char,Ganesh vs Ganesan different names shared surname
+n048,Harish Patel,Girish Patel,non_match,hard_negative_one_char,rhyming given names shared surname
+m073,Priya Nair,Priya Menon,match,married_name_change,SAME woman maiden Aadhaar vs husband PAN; no surname overlap; unsolvable by string
+m074,Lakshmi Iyer,Lakshmi Raghavan,match,married_name_change,maiden vs husband surname same person unsolvable from string alone
+m075,Fatima Sheikh,Fatima Ansari,match,married_name_change,maiden vs married surname same woman
+m076,Anjali Verma,Anjali Kapoor,match,married_name_change,maiden vs married surname same woman
+m077,Deepa Krishnan,Deepa Menon,match,married_name_change,south indian maiden vs married surname same woman
+m078,Sunita Yadav,Sunita Sharma,match,married_name_change,maiden vs married surname same woman
+m079,Kishore Kumar S.,S. Kishore Kumar,match,initials_chaos,south indian order swap with floating father initial
+m080,Kishore Kumar S.,Kishore Kumar Subramaniam,match,initials_chaos,trailing S expands to father name Subramaniam
+m081,S. Kishore,Kishore Kumar S.,match,initials_chaos,initial and given reordered father initial floats
+m082,Ananya Subramanian,Subramanian Ananya,match,initials_chaos,father-name-first vs given-first convention
+m083,Suresh,Suresh Kumar,match,single_name_convention,legal single name vs clerk-added surname Kumar
+m084,Lalita,Lalita Devi,match,single_name_convention,single name vs added Devi
+m085,Ramesh,Ramesh Babu,match,single_name_convention,single name vs clerk-added surname
+m086,Mohammed Bin Abdullah,Mohammed Abdullah,match,relational_token,bin dropped on one document same person
+m087,Ayesha Binte Rahman,Ayesha Rahman,match,relational_token,binte dropped on one document same person
+m088,Abdullah Bin Salman,Salman Abdullah,match,relational_token,bin dropped plus order swap same person
+m089,Krishnan,Krishnaa,match,transliteration,govt transliterates same name two ways trailing divergence
+m090,Krishnamoorthy,Krishnamurthy,match,transliteration,oo vs u tamil transliteration across two ids
+m091,Subramaniam,Subramanian,match,transliteration,m vs n ending divergence across documents
+m092,Venkatesh,Venkatesan,match,transliteration,esh vs esan south indian variant
+n049,Suresh,Ramesh,non_match,single_name_convention,two different single names
+n050,Mohammed Bin Abdullah,Mohammed Bin Salman,non_match,relational_token,same given different father different person
+n051,Priya Nair,Priya Iyer,non_match,hard_negative_shared_given,different women same given (decoy for married_name_change)
+n052,Lakshmi Iyer,Lakshmi Nair,non_match,hard_negative_shared_given,different women same given decoy
+n053,Ayesha Binte Rahman,Ayesha Binte Khan,non_match,relational_token,same given different father different person
+n054,Kishore Kumar S.,Kishore Kumar R.,non_match,initials_chaos,different father initial different person
+n055,Subramaniam Iyer,Subramanian Nair,non_match,hard_negative_shared_given,translit-same given different surname different person

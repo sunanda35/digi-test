@@ -1,0 +1,18 @@
+# Metadata only. The project has ZERO runtime dependencies by design -- it runs
+# on a bare Python 3.9+ standard library, so there is nothing to `pip install`.
+# This file exists so the package is introspectable and importable, not because
+# an install step is required.
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "namematch"
+version = "1.0.0"
+description = "Name matching across identity documents, tuned for Indian KYC noise."
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.setuptools]
+packages = ["namematch"]
