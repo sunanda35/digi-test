@@ -146,3 +146,6 @@ n052,Lakshmi Iyer,Lakshmi Nair,non_match,hard_negative_shared_given,different wo
 n053,Ayesha Binte Rahman,Ayesha Binte Khan,non_match,relational_token,same given different father different person
 n054,Kishore Kumar S.,Kishore Kumar R.,non_match,initials_chaos,different father initial different person
 n055,Subramaniam Iyer,Subramanian Nair,non_match,hard_negative_shared_given,translit-same given different surname different person
+n056,A. Kumar,Anil Kumar,non_match,hard_negative_initials,shared surname plus ambiguous matching initial is insufficient identity evidence
+n057,Sri Devi,Devi,non_match,hard_negative_honorific_collision,Sri is given-name text here not a title and stripping it would merge different people
+n058,Sri Devi Kumar,Kumar Devi,non_match,hard_negative_honorific_collision,Sri remains given-name text when shared tokens also reorder across documents

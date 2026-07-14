@@ -16,3 +16,29 @@ dependencies = []
 
 [tool.setuptools]
 packages = ["namematch"]
+
+# ---------------------------------------------------------------------------
+# Lint gate configuration. pylint is DEV-ONLY tooling and is deliberately absent
+# from [project].dependencies -- the zero-install runtime guarantee still holds.
+# The code-review gate requires a score >= 9.0 over `namematch`, `tests`, and
+# `run.py`. See .claude/skills/codebase-review/SKILL.md for the review rulebook.
+[tool.pylint.main]
+fail-under = 9.0
+
+[tool.pylint."messages control"]
+# Only rules genuinely unsuitable for THIS codebase are disabled, each justified
+# per our standard: "if a rule is disabled, document why." Nothing here is
+# disabled merely to raise the score -- real findings (too-many-locals,
+# disallowed-name, unnecessary-lambda-assignment, ...) are left live on purpose
+# so they surface in review for a human to judge.
+disable = [
+    # Our documentation standard is: explain non-obvious decisions inline, and
+    # let precise names carry the rest. The matchers are a uniform Protocol
+    # implementation and every test is named for the phenomenon it locks
+    # (test_order_independence, test_transliteration_is_the_blind_spot, ...), so
+    # per-class / per-method docstrings would be redundant noise against that
+    # standard. Module docstrings stay REQUIRED (missing-module-docstring is
+    # intentionally NOT disabled).
+    "missing-class-docstring",
+    "missing-function-docstring",
+]

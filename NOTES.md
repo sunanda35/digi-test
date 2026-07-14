@@ -14,13 +14,14 @@ importing them.
 
 ```bash
 python3 --version                          # any 3.9+
-python3 -m unittest discover -s tests -v   # 51 tests, expect OK   (make test)
+python3 -m unittest discover -s tests -v   # 101 tests, expect OK  (make test)
 python3 run.py                             # full comparison + diagnosis  (make report)
 ```
 
 `run.py` prints everything below and writes `out/predictions.csv` (per-pair
 score **and** decision for all six algorithms — this is how you verify any single
-call) and `out/metrics.csv`. Flags: `--beta 2.0` (flip to recall-first),
+call) and `out/metrics.csv`. Flags: `--beta 2.0` (use a recall-weighted metric;
+the current winner remains hybrid),
 `--daily-volume 250000` (reprojects the manual-review load), `--data`, `--outdir`.
 
 The dataset is a hand-labelled file, `data/name_pairs.csv`. "Generating" it *is*
@@ -28,11 +29,16 @@ the labelling — that's the human-judgement part the exercise says matters most
 so it's version-controlled, not synthesised. `make validate` checks it's
 well-formed.
 
+Any `data/synthetic_name_pairs_*.csv` files you may see locally are out-of-scope
+scratch data for ad-hoc scale probing only — not the labelled dataset, not wired
+into any code, test, or `make` target, and git-ignored so they are never
+committed. The one and only dataset the brief refers to is `data/name_pairs.csv`.
+
 ---
 
 ## The dataset is where I spent most of my time
 
-147 pairs, 92 match / 55 non-match, every row tagged with the phenomenon it tests
+150 pairs, 92 match / 58 non-match, every row tagged with the phenomenon it tests
 plus a one-line rationale so you can audit my labels. The brief says the dataset
 is what they care about most, so I treated the other stuff as supporting it.
 
@@ -57,13 +63,13 @@ and seeded the pairs that come from actually having dealt with Indian documents:
   Tamil/Malayalam name two ways: `Krishnan`/`Krishnaa`, `Subramaniam`/`Subramanian`,
   `Venkatesh`/`Venkatesan`.
 
-~40% of the pairs are hard negatives (deceptively-close different people). Easy
+~31% of the pairs are hard negatives (deceptively-close different people). Easy
 negatives prove nothing; the whole signal is whether an algorithm can reject a
 one-vowel-off sibling while still accepting a real transliteration variant.
 
 ---
 
-## The algorithms (six, three families)
+## The algorithms (six matchers, three families plus a hybrid)
 
 `exact`, `levenshtein`, `jaro_winkler` (character-level) · `token`
 (order-independent, initial-aware) · `phonetic` (Soundex per token) · `hybrid`
@@ -94,8 +100,8 @@ Asymmetric cost → asymmetric metric. I did **not** headline accuracy: the set 
 imbalanced and adversarial, so accuracy just rewards learning the base rate. The
 confusion matrix is in the output so you can apply your own cost weighting; F0.5
 is my summary of it. If this were a *retrieval* step ("surface candidate
-duplicates for a human to merge") I'd run `--beta 2.0` and the recommendation
-flips to recall-first — the code supports it.
+duplicates for a human to merge") I'd run `--beta 2.0`; the metric becomes
+recall-weighted, although hybrid remains the current winner.
 
 ---
 
@@ -103,16 +109,17 @@ flips to recall-first — the code supports it.
 
 | matcher | thr | TP | FP | FN | TN | precision | recall | **F0.5** |
 |---|---|---|---|---|---|---|---|---|
-| **hybrid** | 0.80 | 80 | 6 | 12 | 49 | 0.930 | 0.870 | **0.917** |
-| token | 0.75 | 51 | 0 | 41 | 55 | **1.000** | 0.554 | 0.861 |
-| phonetic | 0.80 | 57 | 6 | 35 | 49 | 0.905 | 0.620 | 0.828 |
-| jaro_winkler | 0.90 | 41 | 25 | 51 | 30 | 0.621 | 0.446 | 0.576 |
-| levenshtein | 0.85 | 25 | 10 | 67 | 45 | 0.714 | 0.272 | 0.539 |
-| exact | 1.00 | 5 | 0 | 87 | 55 | 1.000 | 0.054 | 0.223 |
+| **hybrid** | 0.80 | 80 | 7 | 12 | 51 | 0.920 | 0.870 | **0.909** |
+| token | 0.75 | 51 | 1 | 41 | 57 | 0.981 | 0.554 | 0.850 |
+| phonetic | 0.80 | 57 | 6 | 35 | 52 | 0.905 | 0.620 | 0.828 |
+| jaro_winkler | 0.90 | 41 | 26 | 51 | 32 | 0.612 | 0.446 | 0.569 |
+| levenshtein | 0.85 | 25 | 10 | 67 | 48 | 0.714 | 0.272 | 0.539 |
+| exact | 1.00 | 5 | 0 | 87 | 58 | 1.000 | 0.054 | 0.223 |
 
-Character-level scoring is *unsafe* here: Jaro-Winkler makes **25 false
-positives** because its prefix bonus rewards shared name stems. `token` never
-makes a false positive but misses everything phonetic. `hybrid` wins.
+Character-level scoring is *unsafe* here: Jaro-Winkler makes **26 false
+positives** because its prefix bonus rewards shared name stems. `token` makes one
+false positive on the deliberately ambiguous `A. Kumar`/`Anil Kumar` case;
+the production policy routes it to review. `hybrid` still wins the comparison.
 
 ---
 
@@ -140,39 +147,39 @@ Read across the rows:
   `hybrid` 1.00). This is *why* the hybrid exists — neither family alone is enough.
 - **The one-char look-alikes** are where character-level dies: `jw` gets 0.29,
   i.e. it accepts different siblings as the same person. `token`/`hybrid` get ~0.93.
-- **`married_name_change` is 0.00 for every single algorithm**, and it's not a
-  bug — it's the ceiling. A married-name change and two-different-women have the
-  identical string shape (same given, different surname). Every matcher gives
-  both the *same* answer (there's a unit test asserting exactly this). No string
-  method can separate them; it needs an external signal.
+- **`married_name_change` has 0.00 accuracy for every single algorithm** at its
+  default threshold, and it's not a bug — it's the ceiling. Token, phonetic, and
+  hybrid each score these pairs 0.50. A married-name change and
+  two-different-women have the identical string shape (same given, different
+  surname), so every matcher gives both the *same* answer. No string method can
+  separate them; the production policy routes this score to review.
 
 ---
 
 ## Turning it into a product decision, not a classifier
 
-A single threshold throws away the score. Since `token` has perfect precision, I
-band it instead (numbers from the report; retune the edges with the flags):
+A single threshold throws away the score. The band therefore separates a
+matcher's recommendation from evidence strong enough for automatic KYC approval:
 
-- **auto-approve** if `token` matches OR `hybrid ≥ 0.90` → **58.5%** of volume,
-  with **6 false approvals** (all the surname-collision cases — see below).
-- **auto-reject** if `hybrid ≤ 0.50` → **36.7%**, with **8 missed matches** (the
-  married-name changes land here — string-unsolvable, correctly the ones a human
-  should see).
-- **human review** for the middle → **4.8%**. At 100k verifications/day that's
-  **~4,800 manual reviews/day**. Widen the approve band and that number drops but
-  false approvals rise — that's the lever the ops/risk team actually owns, and
-  the code exposes both edges so they can price it against fraud cost.
+- **auto-approve** only if `token = 1.00` → **17.3%** of volume, with **zero
+  false approvals** on this adversarial dataset.
+- **auto-reject** if `hybrid < 0.50` → **9.3%**, with **2 missed matches**
+  (`Sri Devi`/`Sridevi` and the `Md.`→`Mohammed` + joined-`Shahrukh` combo).
+- **human review** for the middle → **73.3%**. At 100k verifications/day that's
+  **~73,333 manual reviews/day**. The load is intentionally high: initial
+  expansion, phonetic similarity, surname collisions, and married-name shapes
+  are not strong enough for unattended approval using name strings alone.
 
-So the honest end-state isn't "ship hybrid." It's "ship hybrid, banded, and route
-the two unsolvable classes — surname collisions and married-name changes — to a
-step that has a second identity field."
+So the honest end-state isn't "ship hybrid and trust every positive." It's
+"rank with hybrid, auto-approve only exact structural token evidence, and route
+ambiguous shapes to a step that has a second identity field."
 
 ---
 
 ## Recommendation (deterministic)
 
 **Ship `hybrid`**, banded as above. On this data under the precision-weighted
-metric it's the top matcher (F0.5 = 0.917). The report picks the winner
+metric it's the top matcher (F0.5 = 0.909). The report picks the winner
 *programmatically* from the computed F0.5, so it moves with the data and with
 `--beta`. It "depends" on exactly one thing: the cost ratio of a false positive to
 a false negative. My default (FP ≫ FN → F0.5 → hybrid) is right for
@@ -201,12 +208,12 @@ distinct Soundex codes (`R220` vs `R520`). There's a whole family of these
 
 ## Where my best algorithm still breaks (with the rows)
 
-- **6 false positives — identical given + one-vowel-off surname**: `Simran Kaur`/
-  `Simran Kar`, `Deepak Roy`/`Deepak Rai`, `Anjali Sen`/`Anjali Sain`, `Aishwarya
-  Rai`/`Roy`, `Sania Mirza`/`Sana Mirza`, `Karan Johar`/`Kiran Johar`. `Kaur` and
-  `Kar` share a Soundex code exactly like a real transliteration does — I can't
-  tighten the string metric without breaking `Mohammed`/`Muhammad`. `token` avoids
-  these, which is why it's the auto-approve gate.
+- **7 hybrid false positives at its classifier threshold**: four are surname
+  phonetic collisions (`Simran Kaur`/`Simran Kar`, `Deepak Roy`/`Deepak Rai`,
+  `Anjali Sen`/`Anjali Sain`, `Aishwarya Rai`/`Aishwarya Roy`); two are given-name
+  look-alikes (`Sania Mirza`/`Sana Mirza`, `Karan Johar`/`Kiran Johar`), and one
+  is ambiguous initial expansion (`A. Kumar`/`Anil Kumar`). These remain visible
+  in the comparison, but none crosses the stricter production auto-approve gate.
 - **Married-name changes** (§ diagnosis): unsolvable by construction.
 - **Single-name convention** (`Suresh` vs `Suresh Kumar`): my subset guard that
   correctly rejects `Kumar` vs `Suresh Kumar` *also* rejects this real match.
@@ -230,10 +237,17 @@ distinct Soundex codes (`R220` vs `R520`). There's a whole family of these
 - **No fuzzy token matching inside the hybrid.** I tried allowing edit-distance-1
   token pairs and it immediately re-accepted `Rajesh`/`Ramesh`. Dropped it;
   transliteration goes through phonetics only. A precision-first cut.
+- **The join/split bridge only fires on an exact in-order decomposition.** It
+  bridges `Ram Kumar`/`Ramkumar` by checking the split tokens appear verbatim
+  (in order) inside the joined form — extra boundary vowels are fine, a
+  substituted character is not. An earlier version scored a raw character ratio
+  on the concatenation, which re-opened the look-alike trap across differing
+  token counts (`Rajesh Kumar`/`Rameshkumar` scored 0.91); the exact-substring
+  guard closes it. Locked by `test_joined_bridge_rejects_lookalike_across_token_counts`.
 - **Spent the time on the dataset, not a seventh algorithm.** The brief says the
   dataset is what matters, and the married-name/decoy pairs are what turn this
   from "here's a number" into "here's the ceiling and why."
-- **No ML / no probability calibration.** 147 pairs would overfit; transparent
+- **No ML / no probability calibration.** 150 pairs would overfit; transparent
   rules are more honest at this size.
 
 ## If I had another day

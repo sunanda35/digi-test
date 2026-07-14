@@ -48,7 +48,11 @@ class Metrics:
     f1: float
     f_beta: float
     beta: float
-    accuracy: float
+
+    @property
+    def accuracy(self) -> float:
+        correct = self.confusion.true_positive + self.confusion.true_negative
+        return _divide(correct, self.confusion.total)
 
 
 def _divide(numerator: int, denominator: int) -> float:
@@ -83,7 +87,6 @@ def evaluate(
         f1=f_beta(precision, recall, 1.0),
         f_beta=f_beta(precision, recall, beta),
         beta=beta,
-        accuracy=_divide(tp + tn, confusion.total),
     )
 
 
