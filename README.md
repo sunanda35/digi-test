@@ -12,7 +12,7 @@ OCR/extraction is out of scope — this starts from clean strings.
 Zero dependencies — Python ≥ 3.9 standard library only. Nothing to install.
 
 ```bash
-python3 -m unittest discover -s tests -v   # 51 tests   (make test)
+python3 -m unittest discover -s tests -v   # 101 tests  (make test)
 python3 run.py                             # comparison + diagnosis  (make report)
 ```
 
@@ -32,16 +32,19 @@ namematch/
   evaluation.py   confusion matrix, precision/recall/F1/F0.5, threshold search
   report.py       score everything, diagnose, band, recommend, write artefacts
 data/
-  name_pairs.csv  147 hand-labelled pairs, each tagged with the phenomenon it tests
-tests/            51 unit + integration tests (stdlib unittest)
+  name_pairs.csv  150 hand-labelled pairs, each tagged with the phenomenon it tests
+tests/            101 unit + integration tests (stdlib unittest)
 ```
 
 ## What the result says
 
-`hybrid` wins on the precision-weighted metric (**F0.5 = 0.917**); `token` is the
-only matcher with **zero false positives**; character-level matchers are unsafe
-(Jaro-Winkler makes 25). The diagnosis table shows *why*: phonetics solves
-transliteration, token structure solves initials/ordering, and
-**married-name changes score 0.00 for every algorithm** — the string-only ceiling,
-which the production banding routes to human review. Details in
+`hybrid` wins on the precision-weighted metric (**F0.5 = 0.909**). Its seven
+classifier false positives, including the deliberately added ambiguous-initial
+negative, are all kept out of the production auto-approve band. Character-level
+matchers are unsafe (Jaro-Winkler makes 26 false positives). The diagnosis shows
+*why*: phonetics solves
+transliteration, token structure solves initials/ordering, and married-name
+changes have **0.00 category accuracy** at the default thresholds. Their hybrid
+score is 0.50, which the precision-first production band routes to human review.
+Details in
 **[NOTES.md](NOTES.md)**.

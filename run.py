@@ -5,6 +5,8 @@ Equivalent to `python -m namematch.report`. Accepts the same flags
 (--data, --outdir, --beta).
 """
 
+from __future__ import annotations
+
 from namematch.report import main
 
 if __name__ == "__main__":

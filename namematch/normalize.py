@@ -5,7 +5,13 @@ from __future__ import annotations
 import re
 import unicodedata
 
-__all__ = ["normalize", "tokenize", "HONORIFICS", "RELATIONAL_TOKENS"]
+__all__ = [
+    "normalize",
+    "tokenize",
+    "has_name_content",
+    "HONORIFICS",
+    "RELATIONAL_TOKENS",
+]
 
 HONORIFICS = frozenset(
     {
@@ -47,3 +53,8 @@ def tokenize(name: str) -> list[str]:
         for t in tokens
         if t and t not in HONORIFICS and t not in RELATIONAL_TOKENS
     ]
+
+
+def has_name_content(name: str) -> bool:
+    """Reject stripped/numeric-only text before it becomes identity evidence."""
+    return any(any(char.isalpha() for char in token) for token in tokenize(name))

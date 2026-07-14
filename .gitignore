@@ -1,6 +1,11 @@
 # Generated evaluation artefacts (reproducible via `python run.py`)
 out/
 
+# Out-of-scope scratch data: large synthetic name sets used for ad-hoc scale
+# probing only. NOT the labelled dataset (that is data/name_pairs.csv, 150 pairs)
+# and not wired into any code/test/target. Kept locally, never committed.
+data/synthetic_name_pairs_*.csv
+
 # Python
 __pycache__/
 *.py[cod]
